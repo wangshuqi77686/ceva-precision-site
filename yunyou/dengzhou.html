@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>云游邓州 · 三维漫游</title>
+<style>html,body{margin:0;height:100%;background:#0e1626}#msg{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#cfe2ff;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;letter-spacing:1px}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style>
+</head>
+<body>
+<div id="msg">正在加载三维城市…</div>
+<iframe id="f" title="云游邓州" hidden></iframe>
+<script>
+(function(){var N=8,base='dengzhou.part',pad=function(i){return (i<10?'0':'')+i;};
+var reqs=[];for(var i=1;i<=N;i++){(function(u){reqs.push(fetch(u).then(function(r){if(!r.ok)throw new Error(u+' '+r.status);return r.text();}));})(base+pad(i));}
+Promise.all(reqs).then(function(parts){var f=document.getElementById('f');f.srcdoc=parts.join('');f.hidden=false;var m=document.getElementById('msg');if(m)m.remove();}).catch(function(e){document.getElementById('msg').textContent='加载失败，请检查网络后刷新重试。';});})();
+</script>
+</body>
+</html>
